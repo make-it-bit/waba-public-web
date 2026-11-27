@@ -2,6 +2,9 @@
   "name": "waba",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -28,7 +31,6 @@
     "qs": "^6.11.2",
     "react": "^18",
     "react-compare-slider": "^3.1.0",
-    "react-currency-flags": "^0.1.2",
     "react-dom": "^18",
     "react-markdown": "^9.0.1",
     "react-svg": "^16.1.31",

@@ -48,7 +48,7 @@ const CartContent = ({ productData }) => {
   const flatNewPrice = useMemo(() => flattenNewPrice(productData.new_price), [productData?.new_price]);
   const price = useProductPrice(flatNewPrice, 495);
   const currency = useProductPriceCurrency(flatNewPrice);
-  const { currency: selectedCurrency, setCurrency } = useCurrencyStore();
+  const { currency: selectedCurrency } = useCurrencyStore();
 
   useEffect(() => {
     if (flatNewPrice && selectedCurrency) {
@@ -305,7 +305,7 @@ const CartContent = ({ productData }) => {
                 </div>
                 <div className="flex flex-row items-center gap-10">
                   <div>
-                    <p className="text-2sm select-none">{`${selectedCurrency === 'EUR' ? '€' : ''} ${cartPrice} ${selectedCurrency === 'AED' ? 'AED' : ''}`}</p>
+                    <p className="text-2sm select-none">{`€ ${cartPrice}`}</p>
                   </div>
                   <ReactSVG src="icons/trash.svg" className="inline-block cursor-pointer" onClick={() => removeItems()}/>
                 </div>
@@ -314,7 +314,7 @@ const CartContent = ({ productData }) => {
             <div className="col-span-12 md:col-span-10 md:col-start-2">
               <div className="flex flex-row py-7 justify-end">
                 <div className="mr-14">
-                  <p className="text-2sm font-bold select-none">{`Total: ${selectedCurrency === 'EUR' ? '€' : ''} ${totalAmount.toFixed(2)} ${selectedCurrency === 'AED' ? 'AED' : ''}`}</p>
+                  <p className="text-2sm font-bold select-none">{`Total: € ${totalAmount.toFixed(2)}`}</p>
                 </div>
               </div>
             </div>

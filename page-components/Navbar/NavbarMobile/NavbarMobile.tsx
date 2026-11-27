@@ -10,13 +10,11 @@ import { getImageFullUrl_client } from '@/lib/getImgFullUrl';
 
 import { Button } from '@/gui-components/client';
 import { useCartStore } from '@/page-components/CartContent/CartContent';
-import { useCurrencyStore, Currency } from '../currencyStore';
 
 const NavbarMobile = ({ navbarData }) => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const quantity = useCartStore((state) => state.quantity);
-  const { currency, setCurrency } = useCurrencyStore();
 
   return isOpen ? (
     <div className="lg:hidden block fixed bg-black-100 w-full h-screen top-[41px]">

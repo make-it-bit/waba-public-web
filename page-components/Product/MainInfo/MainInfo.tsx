@@ -2,7 +2,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import Image from 'next/image';
 
-import { Dropdown, Tag } from '@/components';
+import { Tag } from '@/components';
 import { getImageFullUrl_client } from '@/lib/getImgFullUrl';
 import { parseProductMarkup } from '@/utils/parseMarkup';
 import { Markup } from './Markup/Markup';
@@ -13,8 +13,7 @@ import SenjaRating from '../SenjaRating';
 import { Slide, toast, ToastContainer } from 'react-toastify';
 import { flattenNewPrice } from '@/utils/flattenNewPrice';
 import { useProductPrice, useProductPriceCurrency } from '@/utils/useProductPrice';
-import { useCurrencyStore, Currency } from '@/page-components/Navbar/currencyStore';
-import CurrencyFlag from 'react-currency-flags';
+import { useCurrencyStore } from '@/page-components/Navbar/currencyStore';
 
 const MainInfo = ({ mainInfoData }) => {
   const flatNewPrice = flattenNewPrice(mainInfoData.new_price);
@@ -26,7 +25,7 @@ const MainInfo = ({ mainInfoData }) => {
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
   const swiperRef = useRef<SwiperRef>(null);
-  const { currency: selectedCurrency, setCurrency } = useCurrencyStore();
+  const { currency: selectedCurrency } = useCurrencyStore();
   
   const calculateMonthlyPayment = (price: number) => {
     return (price / 12).toFixed(2);
@@ -143,21 +142,6 @@ const MainInfo = ({ mainInfoData }) => {
             <div className="flex flex-row items-center gap-2 lg:my-8 my-16">
               <span className="text-2xl leading-2xl text-deep-purple-100">{price}</span>
               <span className="text-2xl leading-2xl text-deep-purple-100">{selectedCurrency}</span>
-              <Dropdown
-                className="w-[110px] ml-[20px]"
-                options={[
-                  { value: 'EUR', label: 'EUR' },
-                  { value: 'AED', label: 'AED' },
-                ]}
-                value={selectedCurrency || 'EUR'}
-                onChange={val => setCurrency(val as Currency)}
-                renderOption={c => (
-                  <div className="flex items-center gap-1"><CurrencyFlag currency={c.value} size="sm" /> {c.value}</div>
-                )}
-                renderButton={selected => (
-                  <div className="flex items-center gap-1"><CurrencyFlag currency={selected.value} size="md" /> {selected.value}</div>
-                )}
-              />
             </div>
             {markupDescription && <Markup content={markupDescription}/>}
             <div className="grid grid-cols-12 mt-10 gap-5">
